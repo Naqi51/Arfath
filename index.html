@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Wife? 💍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #fff0f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    #scene {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.18;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(-10deg); opacity: 0.18; }
+      80%  { opacity: 0.18; }
+      100% { transform: translateY(-10vh) rotate(10deg); opacity: 0; }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #f4c0d1;
+      border-radius: 20px;
+      padding: 2.5rem 2rem 2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 40px rgba(211,83,126,0.12);
+    }
+
+    .ring-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 0.75rem;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    .greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: #993556;
+      margin-bottom: 0.2rem;
+    }
+
+    .name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #D4537E;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+
+    .question {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #D4537E;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #yes-btn {
+      background: linear-gradient(135deg, #D4537E, #993556);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.7rem 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(211,83,126,0.35);
+      font-family: inherit;
+    }
+
+    #yes-btn:hover { transform: scale(1.07); }
+
+    #no-btn {
+      background: #f9f9f9;
+      color: #999;
+      border: 1px solid #eee;
+      border-radius: 50px;
+      padding: 0.7rem 1.8rem;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: left 0.15s, top 0.15s;
+    }
+
+    /* Celebration */
+    .celebration { display: none; flex-direction: column; align-items: center; gap: 1rem; }
+    .celebration.show { display: flex; }
+
+    .celeb-icon { font-size: 4rem; animation: bounce 0.6s ease; }
+
+    @keyframes bounce {
+      0%   { transform: scale(0.3); opacity: 0; }
+      60%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .celeb-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #993556;
+    }
+
+    .celeb-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #D4537E;
+    }
+
+    .celeb-sub { font-size: 15px; color: #888; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scene">
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="card" id="mainCard">
+
+    <!-- Question View -->
+    <div id="question-view">
+      <span class="ring-emoji">💍</span>
+      <div class="greeting">My dearest,</div>
+      <div class="name">Arfath 💖</div>
+      <div class="question">Will you be my wife?</div>
+      <div class="sub">You are the love of my life ❤️</div>
+      <div class="btn-row">
+        <button id="yes-btn" onclick="handleYes()">Yes! 💕</button>
+        <button id="no-btn" onclick="runAway(event)">No</button>
+      </div>
+    </div>
+
+    <!-- Celebration View -->
+    <div class="celebration" id="celeb-view">
+      <div class="celeb-icon">🥂</div>
+      <div class="celeb-name">Arfath said</div>
+      <div class="celeb-text">YES! 🎉</div>
+      <div class="celeb-sub">You're the luckiest person alive 💖</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const colors = ['#D4537E','#F4C0D1','#993556','#FAEEDA','#FAC775','#EF9F27','#9FE1CB','#1D9E75'];
+  const hearts = ['❤️','💕','💗','💖','🌸','✨'];
+  const bg = document.getElementById('heartsBg');
+
+  // Floating hearts background
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = hearts[i % hearts.length];
+    h.style.left = (Math.random() * 95) + '%';
+    h.style.animationDuration = (5 + Math.random() * 7) + 's';
+    h.style.animationDelay = (Math.random() * 7) + 's';
+    h.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+    bg.appendChild(h);
+  }
+
+  let noCount = 0;
+
+  function runAway(e) {
+    noCount++;
+    const btn = document.getElementById('no-btn');
+    const maxX = window.innerWidth - 140;
+    const maxY = window.innerHeight - 60;
+    const nx = 20 + Math.random() * maxX;
+    const ny = 20 + Math.random() * maxY;
+
+    btn.style.position = 'fixed';
+    btn.style.left = nx + 'px';
+    btn.style.top  = ny + 'px';
+
+    if (noCount === 3)  btn.textContent = 'Please no... 🥺';
+    if (noCount === 5)  btn.textContent = 'Stop it, Arfath! 😅';
+    if (noCount === 8)  btn.textContent = 'Fine... maybe? 🤔';
+    if (noCount >= 10) {
+      btn.textContent = 'Okay YES! 😂';
+      btn.onclick = handleYes;
+    }
+  }
+
+  function handleYes() {
+    document.getElementById('question-view').style.display = 'none';
+    document.getElementById('celeb-view').classList.add('show');
+    const nb = document.getElementById('no-btn');
+    if (nb) nb.style.display = 'none';
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width  = (8 + Math.random() * 8) + 'px';
+        c.style.height = (8 + Math.random() * 8) + 'px';
+        c.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+        c.style.animationDelay   = (Math.random() * 0.5) + 's';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 30);
+    }
+  }
+</script>
+
+</body>
+</html>
